@@ -76,7 +76,7 @@ async function apiJson(baseUrl, apiKey, path, init = {}) {
   return JSON.parse(body);
 }
 async function fetchJson(url, init = {}) {
-  const res = await fetch(url, { ...init, headers: { accept: 'application/json', ...(init.headers || {}) }, signal: AbortSignal.timeout(15_000) });
+  const res = await fetch(url, { ...init, headers: { accept: 'application/json', ...(init.body ? { 'content-type': 'application/json' } : {}), ...(init.headers || {}) }, signal: AbortSignal.timeout(15_000) });
   if (!res.ok) throw new Error(`HTTP ${res.status} from ${new URL(url).host}`);
   return res.json();
 }
