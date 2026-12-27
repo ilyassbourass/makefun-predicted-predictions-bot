@@ -1,0 +1,6 @@
+bot-state.json
+**/bot-state.json
+*.local.*
+*.log
+*.pid
+node_modules/
